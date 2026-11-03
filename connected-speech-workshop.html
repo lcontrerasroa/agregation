@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Interactive exercises on connected-speech processes (questions 5a and 5b of the agrégation), with an IPA keyboard and model answers.">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Connected Speech Workshop</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans&text=%E2%80%BF&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Charis+SIL:ital,wght@0,400;0,700;1,400&family=Ubuntu:wght@400;500;700&display=swap">
+<style>
+/* Layout: one reading column of exercise sets, tabs for Q5a / Q5b / mixed, IPA keyboard docked at the bottom. */
+:root{
+  --bg:#f6f5fa; --surface:#ffffff; --ink:#1f1b2e; --muted:#5f5a73; --line:#dcd8e8;
+  --accent:#6b3fa0; --accent-soft:#efe8f8; --ok:#1f7a4d; --ok-soft:#e3f3ea; --warn:#9a6200; --warn-soft:#fbf0dc; --bad:#a3322b; --bad-soft:#f9e4e2;
+  --key:#ece9f4; --key-ink:#1f1b2e;
+  --f-ipa:"Charis SIL","Noto Sans","Gentium Plus","Doulos SIL","Noto Serif",Georgia,serif;
+  --f-ui:"Ubuntu",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:SFMono-Regular,Menlo,Consolas,"PT Mono","Liberation Mono",Courier,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15131c; --surface:#1e1b28; --ink:#ece9f5; --muted:#a59fba; --line:#353048;
+  --accent:#b996e8; --accent-soft:#2c2340; --ok:#6fd1a0; --ok-soft:#173326; --warn:#e8b65a; --warn-soft:#3a2c12; --bad:#f08a80; --bad-soft:#3b1d1b;
+  --key:#2a2638; --key-ink:#ece9f5; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15131c; --surface:#1e1b28; --ink:#ece9f5; --muted:#a59fba; --line:#353048;
+  --accent:#b996e8; --accent-soft:#2c2340; --ok:#6fd1a0; --ok-soft:#173326; --warn:#e8b65a; --warn-soft:#3a2c12; --bad:#f08a80; --bad-soft:#3b1d1b;
+  --key:#2a2638; --key-ink:#ece9f5; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 300px}
+header h1{font-family:var(--f-ui);font-weight:700;font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+header .sub{color:var(--muted);margin:0 0 4px;font-family:var(--f-mono);font-size:13.5px}
+.box,.panel-intro,.set .rule,.answer p,.fb,.item .prompt .ctx,.kbd-head{font-family:var(--f-mono);font-size:13px}
+.box h3{font-family:var(--f-ui);font-size:14.5px}
+.eyebrow{font-family:var(--f-mono)!important}
+.ipa{font-family:var(--f-ipa);font-size:1.12em}
+.lk{font-family:"Noto Sans",var(--f-ipa);margin:0 .16em;display:inline-block}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.method{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:20px 0}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.box h3{margin:0 0 6px;font-size:14px}
+.box ol,.box ul{margin:0;padding-left:20px}
+.conv{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--muted)}
+.conv b{font-family:var(--f-ipa);font-size:16px;color:var(--ink);font-weight:400}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 8px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:8px;z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav.tabs button{font:inherit;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+nav.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.panel-intro{color:var(--muted);margin:4px 0 16px;max-width:65ch}
+section.set{margin:26px 0 34px}
+section.set h2{font-family:var(--f-ui);font-weight:500;font-size:24px;margin:2px 0 4px;text-wrap:balance}
+.set .rule{color:var(--muted);margin:0 0 12px;max-width:68ch}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;display:grid;gap:8px}
+.item .prompt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.item .prompt .w{font-family:var(--f-ipa);font-size:19px;font-style:italic}
+.item .prompt .ctx{color:var(--muted);font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row input[type=text]{flex:1 1 260px;min-width:0;font-family:var(--f-ipa);font-size:20px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.row input[type=text]:focus{outline:2px solid var(--accent);outline-offset:1px}
+.btn{font:inherit;font-size:13.5px;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.btn:focus-visible,.key:focus-visible,nav.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fb{font-size:14px;border-radius:8px;padding:7px 10px}
+.fb.ok{background:var(--ok-soft);color:var(--ok)} .fb.warn{background:var(--warn-soft);color:var(--warn)} .fb.bad{background:var(--bad-soft);color:var(--bad)}
+.answer{border-left:3px solid var(--accent);padding:4px 0 4px 12px}
+.answer .model{font-family:var(--f-ipa);font-size:20px}
+.answer p{margin:4px 0 0;max-width:68ch}
+.exam{background:var(--accent-soft);border-radius:10px;padding:12px 16px;margin-top:12px}
+.exam summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.exam blockquote{margin:10px 0 0;font-family:var(--f-ipa);font-size:16px;line-height:1.6}
+.exam blockquote i{font-style:italic}
+select{font:inherit;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:100%}
+.score{font-variant-numeric:tabular-nums;font-weight:600}
+/* keyboard */
+.kbd{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);z-index:20;padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -6px 20px rgba(20,10,40,.08)}
+.kbd-inner{max-width:980px;margin:0 auto;padding:8px max(12px,env(safe-area-inset-right,0px)) 10px max(12px,env(safe-area-inset-left,0px))}
+.kbd-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.kbd-rows{display:grid;gap:5px;margin-top:6px;max-height:210px;overflow-y:auto}
+.kbd-row{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.kbd-row .lab{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);width:74px;flex:0 0 74px}
+.key{font-family:var(--f-ipa);font-size:18px;min-width:36px;height:34px;padding:0 6px;border:1px solid var(--line);border-radius:6px;background:var(--key);color:var(--key-ink);cursor:pointer}
+.key.dia{color:var(--accent)}
+.kbd.closed .kbd-rows{display:none}
+@media (max-width:520px){.kbd-row .lab{width:100%;flex-basis:100%}.key{min-width:32px;font-size:17px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+<header>
+  <div class="eyebrow"><a href="index.html" style="color:inherit">Agrégation, English phonology</a>, séance 7</div>
+  <h1>Connected Speech Workshop</h1>
+  <p class="sub">Questions 5a and 5b: name the process, locate it, explain it, transcribe it. SBE throughout.</p>
+</header>
+
+<div class="method">
+  <div class="box">
+    <h3>The four moves of a 5a / 5b answer</h3>
+    <ol>
+      <li><b>Name</b> the process with its exact term.</li>
+      <li><b>Locate</b> it: the segments involved, in IPA.</li>
+      <li><b>Explain</b> the articulatory mechanism.</li>
+      <li><b>Transcribe</b> the result between square brackets.</li>
+    </ol>
+  </div>
+  <div class="box">
+    <h3>5a or 5b?</h3>
+    <ul>
+      <li><b>5a</b>: between words (post-lexical). Linking, r-sandhi, assimilation, coalescence, elision across a word boundary.</li>
+      <li><b>5b</b>: inside the word (lexical). Aspiration, devoicing, nasalization, release, glottalization, compression, epenthesis.</li>
+      <li>Never justify with spelling; never discuss stress placement here.</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>Notation used</h3>
+    <div class="conv">
+      <span><b><span class="lk">‿</span></b> linking</span><span><b>ʰ</b> aspiration</span><span><b>◌̚</b> no release</span><span><b>◌̃</b> nasalized</span>
+      <span><b>◌̥ ◌̊</b> devoiced</span><span><b>◌̩</b> syllabic</span><span><b>ʷ ʲ</b> glide</span><span><b>ɫ</b> dark l</span>
+      <span><b>ʔ</b> glottal stop</span><span><b>◌̪</b> dental</span><span><b>ː</b> long / geminate</span>
+    </div>
+  </div>
+</div>
+
+<p class="panel-intro">Type your narrow transcription with the keyboard at the bottom of the screen (or your own), then press <b>Check</b>. Spaces and linking marks are ignored when comparing. Several answers are often acceptable: the model gives the most likely realization at conversational speed.</p>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" id="tab-a" aria-selected="true" data-panel="p-a">5a: between words</button>
+  <button role="tab" id="tab-b" aria-selected="false" data-panel="p-b">5b: within the word</button>
+  <button role="tab" id="tab-c" aria-selected="false" data-panel="p-c">Mixed: name the process</button>
+</nav>
+
+<div id="p-a" role="tabpanel"></div>
+<div id="p-b" role="tabpanel" hidden></div>
+<div id="p-c" role="tabpanel" hidden></div>
+</div>
+
+<div class="kbd" id="kbd">
+  <div class="kbd-inner">
+    <div class="kbd-head">
+      <span id="kbd-target">IPA keyboard: click in a box to type</span>
+      <span class="row"><button class="btn" id="kbd-back" type="button">⌫</button><button class="btn" id="kbd-toggle" type="button" aria-expanded="true">Hide</button></span>
+    </div>
+    <div class="kbd-rows" id="kbd-rows"></div>
+  </div>
+</div>
+
+<script>
+const KEYS = [
+  ["Vowels", ["iː","ɪ","i","e","æ","ɑː","ɒ","ɔː","ʊ","uː","u","ʌ","ɜː","ə","a"]],
+  ["Diphthongs", ["eɪ","aɪ","ɔɪ","əʊ","aʊ","ɪə","eə","ʊə"]],
+  ["GA vowels", ["oʊ","ɑ","ɔ","ɝ","ɚ","ɜːr","ər","ɪr","er","ʊr","ɔːr","ɑːr","aɪr","aʊr","t̬"]],
+  ["Consonants", ["θ","ð","ʃ","ʒ","tʃ","dʒ","ŋ","ɱ","j","w","r","ɹ","ɫ","ʔ","ɡ","ɾ"]],
+  ["Diacritics", [["ʰ","aspirated"],["̚","no audible release"],["̃","nasalized"],["̥","devoiced (below)"],["̊","devoiced (above)"],["̩","syllabic"],["̪","dental"],["ʷ","w-glide"],["ʲ","j-glide"],["̬","voiced (GA t̬)"],["ː","long"]]],
+  ["Marks", [["ˈ","primary stress"],["ˌ","secondary stress"],["‿","linking"],["|","IP boundary"]]]
+];
+
+const DATA = {
+ a: [
+  {title:"Linking: consonant to vowel", rule:"A word-final consonant followed by a vowel-initial word is pronounced as the onset of the next syllable.",
+   items:[
+    {w:"keep it up", ans:["ˈkiːp‿ɪt‿ˈʌp","ˈkʰiːp‿ɪt‿ˈʌp"], note:"Two links in a row: /p/ of keep and /t/ of it both start the following syllable, [ˈkiː.pɪ.tʌp]. The final /p/ of up, before a pause, may also be unreleased: [ʌp̚]."},
+    {w:"an old idea", ans:["ən‿ˈəʊɫd‿aɪˈdɪə","ən‿ˈəʊld‿aɪˈdɪə"], note:"/n/ links to old and /d/ links to idea. The /l/ of old stays dark because it closes its syllable before /d/."}
+   ],
+   exam:"<i>In</i> an old idea, <i>the word-final /d/ of</i> old <i>is followed by the vowel /aɪ/ at the beginning of</i> idea. <i>Linking occurs: the consonant is resyllabified as the onset of the following syllable, so that there is no break between the two words, [ˈəʊɫd‿aɪˈdɪə].</i>"},
+  {title:"Linking r and intrusive r", rule:"In non-rhotic SBE, ‹r› is pronounced only before a vowel. After /ɑː ɔː ɜː ə/ and centring diphthongs, an /r/ can also be inserted with no ‹r› in the spelling.",
+   items:[
+    {w:"four o'clock", ans:["ˈfɔːr‿əˈklɒk"], note:"Linking r: the ‹r› of four is silent in isolation, /fɔː/, but surfaces before the vowel of o'clock."},
+    {w:"after all", ans:["ˈɑːftər‿ˈɔːɫ","ˈɑːftər‿ˈɔːl"], note:"Linking r after schwa. The final /l/ of all, before a pause, is dark."},
+    {w:"law and order", ans:["ˈlɔːr‿ən‿ˈɔːdə","ˈlɔːr‿ənd‿ˈɔːdə","ˈlɔːr‿ən‿ˈɔːdə"], note:"Intrusive r: no ‹r› in law, but /r/ is inserted between /ɔː/ and the following vowel. The /d/ of and is also usually elided."},
+    {w:"the idea of it", ans:["ði aɪˈdɪər‿əv‿ɪt","ðiʲ‿aɪˈdɪər‿əv‿ɪt"], note:"Intrusive r after the centring diphthong /ɪə/ of idea. The before a vowel takes the form /ði/, with a possible j-glide: [ðiʲ‿aɪ-]."}
+   ],
+   exam:"<i>In</i> law and order, <i>the word</i> law <i>ends in /ɔː/ and</i> and <i>begins with a vowel. Although there is no ‹r› in the spelling, an /r/ is inserted between the two vowels to avoid a hiatus: this is intrusive r, [ˈlɔːr‿ən‿ˈɔːdə]. It is frequent in SBE, though often stigmatized.</i>"},
+  {title:"Glide linking", rule:"After /iː eɪ aɪ ɔɪ/ a [j] glide appears before a vowel; after /uː əʊ aʊ/ a [w] glide.",
+   items:[
+    {w:"go out", ans:["ˈɡəʊʷ‿ˈaʊt","ˈɡəʊʷ‿aʊt"], note:"The closing glide of /əʊ/ moves towards [u], producing a [w] transition before /aʊ/."},
+    {w:"three apples", ans:["ˈθriːʲ‿ˈæpɫ̩z","ˈθriːʲ‿ˈæpl̩z","ˈθriːʲ‿ˈæpəɫz"], note:"Front close vowel /iː/ → [j] glide. In apples, the /l/ is syllabic and dark: [ˈæpɫ̩z]."},
+    {w:"the end", ans:["ðiʲ‿ˈend","ði‿ˈend"], note:"The before a vowel is /ði/; the [j] glide links it to end."}
+   ],
+   exam:"<i>In</i> go out, <i>the diphthong /əʊ/ of</i> go <i>is followed by the vowel of</i> out. <i>The tongue and lips move from the close back rounded position at the end of the diphthong to the next vowel, which creates a [w] glide: [ˈɡəʊʷ‿ˈaʊt]. This is glide linking, also called w-linking.</i>"},
+  {title:"Assimilation of place", rule:"Regressive: final alveolar /t d n/ take the place of articulation of the next consonant; /s z/ become [ʃ ʒ] before /ʃ/.",
+   items:[
+    {w:"green park", ans:["ˈɡriːm ˈpʰɑːk"], note:"/n/ → [m] before the bilabial /p/. The /p/ of park is aspirated (stressed onset)."},
+    {w:"light blue", ans:["ˈlaɪp̚ ˈbluː","ˈlaɪp ˈbluː"], note:"/t/ → [p] before bilabial /b/, with no audible release."},
+    {w:"Fred's shop", ans:["ˈfredʒ ˈʃɒp","ˈfredʒʃɒp"], note:"/z/ → [ʒ] before /ʃ/. Here the result looks like the affricate /dʒ/, a nice trap: it is a sequence [d] + [ʒ]."},
+    {w:"front gate", ans:["ˈfrʌŋk̚ ˈɡeɪt","ˈfrʌŋ ˈɡeɪt","ˈfrʌŋ‿ˈɡeɪt"], note:"Cumulative assimilation: /t/ → [k] before /ɡ/, then /n/ → [ŋ] before [k]. The /t/ can also be elided altogether: [ˈfrʌŋ ˈɡeɪt]."}
+   ],
+   exam:"<i>In</i> green park, <i>the final alveolar nasal /n/ of</i> green <i>is followed by the bilabial plosive /p/. Regressive assimilation of place may occur: anticipating the bilabial closure, the speaker realizes /n/ as a bilabial nasal, [ˈɡriːm ˈpʰɑːk].</i>"},
+  {title:"Assimilation of manner", rule:"A consonant takes the manner of articulation of a neighbouring one: typically a fricative or plosive becomes nasal next to a nasal.",
+   items:[
+    {w:"in the garden", ans:["ɪn̪ n̪ə ˈɡɑːdn̩","ɪn n̪ə ˈɡɑːdn̩","ɪn̪n̪əˈɡɑːdn̩"], note:"Progressive assimilation: /ð/ after /n/ becomes a dental nasal [n̪], and /n/ itself becomes dental. In garden, the /n/ is syllabic after the elided schwa."},
+    {w:"good night", ans:["ˈɡʊn ˈnaɪt"], note:"Regressive assimilation of manner: the plosive /d/ becomes a nasal [n] before the nasal /n/, since the velum is lowered early."}
+   ],
+   exam:"<i>In</i> in the garden, <i>the voiced dental fricative /ð/ of</i> the <i>follows the alveolar nasal /n/ of</i> in. <i>Progressive assimilation of manner may occur: the velum stays lowered and /ð/ is realized as a dental nasal; /n/ in turn becomes dental, [ɪn̪ n̪ə ˈɡɑːdn̩].</i>"},
+  {title:"Assimilation of voicing", rule:"A voiced obstruent at the end of a word loses (part of) its voicing before a voiceless consonant.",
+   items:[
+    {w:"his cat", ans:["hɪz̥ ˈkʰæt","hɪs ˈkʰæt"], note:"/z/ is devoiced before voiceless /k/: [z̥], or fully [s] in fast speech."},
+    {w:"five trees", ans:["ˈfaɪv̥ ˈtr̥iːz","ˈfaɪv̥ ˈtʰr̥iːz","ˈfaɪf ˈtr̥iːz"], note:"/v/ is devoiced before /t/. Bonus 5b process in trees: /r/ is devoiced after the aspirated /t/."}
+   ],
+   exam:"<i>In</i> his cat, <i>the voiced alveolar fricative /z/ of</i> his <i>precedes the voiceless velar plosive /k/. Regressive assimilation of voicing may occur: the vocal folds stop vibrating early, in anticipation of /k/, and /z/ is devoiced, [hɪz̥ ˈkʰæt].</i>"},
+  {title:"Coalescence (yod coalescence)", rule:"/t d s z/ + /j/ merge into a single palato-alveolar segment: [tʃ dʒ ʃ ʒ].",
+   items:[
+    {w:"did you", ans:["ˈdɪdʒu","ˈdɪdʒuː","ˈdɪdʒə"], note:"/d/ + /j/ → [dʒ]. Two segments become one: this is reciprocal assimilation, i.e. coalescence."},
+    {w:"this year", ans:["ðɪˈʃɪə","ðɪʃˈʃɪə"], note:"/s/ + /j/ → [ʃ]."}
+   ],
+   exam:"<i>In</i> did you, <i>the alveolar plosive /d/ of</i> did <i>is followed by the palatal approximant /j/ of</i> you. <i>The two segments influence each other and merge into a single palato-alveolar affricate: this is coalescence (reciprocal assimilation), [ˈdɪdʒu].</i>"},
+  {title:"Elision", rule:"In a cluster of three consonants across a word boundary, a middle /t/ or /d/ is often dropped.",
+   items:[
+    {w:"old friends", ans:["ˈəʊɫ ˈfrendz"], note:"/d/ is elided between /l/ and /f/. The /l/ remains dark."},
+    {w:"kept going", ans:["ˈkʰep ˈɡəʊɪŋ","ˈkep ˈɡəʊɪŋ"], note:"/t/ is elided in /ptɡ/."},
+    {w:"the first three", ans:["ðə ˈfɜːs ˈθriː"], note:"/t/ is elided in /stθ/."}
+   ],
+   exam:"<i>In</i> old friends, <i>the alveolar plosive /d/ stands between /l/ and /f/, in a cluster of three consonants across the word boundary. Elision may occur: the plosive is not articulated at all, [ˈəʊɫ ˈfrendz].</i>"},
+  {title:"Gemination", rule:"Two identical consonants across a word boundary are realized as one long consonant, or as a single held closure.",
+   items:[
+    {w:"bus stop", ans:["ˈbʌsːtɒp","ˈbʌsstɒp","ˈbʌsː ˈtɒp"], note:"[s] is held longer; it is not doubled. The /t/ of stop is not aspirated, since it follows /s/."},
+    {w:"black cat", ans:["ˈblæk̚ ˈkʰæt","ˈblækː ˈkʰæt"], note:"A single velar closure is held, then released once, with aspiration."}
+   ],
+   exam:"<i>In</i> black cat, <i>the word-final /k/ is followed by the identical word-initial /k/. The two plosives share a single closure: the first has no audible release and the hold is lengthened. This is gemination, [ˈblæk̚ ˈkʰæt].</i>"}
+ ],
+ b: [
+  {title:"Aspiration and its absence", rule:"/p t k/ are aspirated at the beginning of a stressed syllable, and more weakly word-initially. No aspiration after /s/.",
+   items:[
+    {w:"potato", ans:["pʰəˈtʰeɪtəʊ","pəˈtʰeɪtəʊ"], note:"Strong aspiration on the /t/ of the stressed syllable. The first /p/ is word-initial but unstressed: weak aspiration. The last /t/ is not aspirated."},
+    {w:"despite", ans:["dɪˈspaɪt"], note:"After /s/, /p/ is unaspirated even in a stressed syllable."},
+    {w:"computer", ans:["kʰəmˈpʰj̊uːtə","kəmˈpʰj̊uːtə","kʰəmˈpj̊uːtə"], note:"Aspiration of /p/ in the stressed syllable shows up as devoicing of the following /j/."}
+   ],
+   exam:"<i>In</i> potato, <i>the voiceless alveolar plosive /t/ begins the stressed syllable, so it is aspirated: the vocal folds are still apart when the closure is released, which delays the voicing of the following vowel, [pəˈtʰeɪtəʊ].</i>"},
+  {title:"Devoicing of approximants", rule:"/l r w j/ are devoiced after an aspirated /p t k/ in a stressed syllable.",
+   items:[
+    {w:"please", ans:["ˈpl̥iːz","ˈpʰl̥iːz"], note:"The aspiration of /p/ is carried by /l/, which is devoiced."},
+    {w:"crowd", ans:["ˈkr̥aʊd","ˈkʰr̥aʊd"], note:"/r/ devoiced after /k/."},
+    {w:"queen", ans:["ˈkw̥iːn","ˈkʰw̥iːn","ˈkw̥ĩːn"], note:"/w/ devoiced after /k/. The vowel is also nasalized before /n/."}
+   ],
+   exam:"<i>In</i> please, <i>the lateral approximant /l/ follows the voiceless bilabial plosive /p/ at the beginning of a stressed syllable. The aspiration of /p/ is realized on /l/, which is devoiced: [ˈpl̥iːz].</i>"},
+  {title:"Nasalization", rule:"A vowel before a nasal consonant is nasalized: the velum lowers in anticipation.",
+   items:[
+    {w:"dentist", ans:["ˈdẽntɪst"], note:"/e/ nasalized before /n/."},
+    {w:"remember", ans:["rɪˈmẽmbə","rɪ̃ˈmẽmbə"], note:"/e/ before /m/; the first vowel, before the /m/ of the next syllable, can be nasalized too."}
+   ],
+   exam:"<i>In</i> dentist, <i>the vowel /e/ is followed by the nasal /n/. The velum is lowered before the end of the vowel, so that air escapes through the nose as well as the mouth: anticipatory nasalization, [ˈdẽntɪst].</i>"},
+  {title:"No audible release", rule:"A plosive followed by another plosive (or affricate) inside the word keeps its closure and is not released audibly.",
+   items:[
+    {w:"doctor", ans:["ˈdɒk̚tə"], note:"/k/ before /t/: the velar closure is made, then the /t/ closure, and only /t/ is released."},
+    {w:"rugby", ans:["ˈrʌɡ̚bi"], note:"/ɡ/ before /b/."}
+   ],
+   exam:"<i>In</i> doctor, <i>the velar plosive /k/ is immediately followed by the alveolar plosive /t/. The closure for /t/ is formed before the velar closure is released, so /k/ has no audible release, [ˈdɒk̚tə].</i>"},
+  {title:"Glottalization", rule:"In SBE, /t/ before another consonant is often reinforced by, or replaced with, a glottal stop.",
+   items:[
+    {w:"football", ans:["ˈfʊʔtbɔːɫ","ˈfʊʔbɔːɫ","ˈfʊʔtbɔːl"], note:"Glottal reinforcement [ʔt] or full glottal replacement [ʔ]. Both are current in SBE."},
+    {w:"network", ans:["ˈneʔtwɜːk","ˈneʔwɜːk"], note:"/t/ before /w/: glottal reinforcement or replacement."}
+   ],
+   exam:"<i>In</i> football, <i>the /t/ precedes the consonant /b/. It is glottalized: the vocal folds close just before or instead of the alveolar closure, [ˈfʊʔtbɔːɫ] or [ˈfʊʔbɔːɫ].</i>"},
+  {title:"Syllabic consonants", rule:"After an obstruent, schwa + /n/ or /l/ is replaced by a syllabic nasal or lateral.",
+   items:[
+    {w:"button", ans:["ˈbʌtn̩","ˈbʌʔn̩"], note:"Nasal release: the /t/ closure is released through the nose straight into syllabic [n̩]. Glottal [ʔn̩] is also common."},
+    {w:"travel", ans:["ˈtr̥ævɫ̩","ˈtrævɫ̩","ˈtʰr̥ævɫ̩"], note:"Syllabic dark l. Bonus: /r/ devoiced after /t/."}
+   ],
+   exam:"<i>In</i> button, <i>the unstressed final syllable /tən/ loses its schwa; /n/ becomes the nucleus of the syllable. The /t/ is released through the nose (nasal release), [ˈbʌtn̩].</i>"},
+  {title:"Compression", rule:"An unstressed vowel between a stressed syllable and another syllable is dropped, and the word loses a syllable.",
+   items:[
+    {w:"history", ans:["ˈhɪstri"], note:"/ˈhɪstəri/ → [ˈhɪstri]: three syllables become two."},
+    {w:"family", ans:["ˈfæmli"], note:"/ˈfæməli/ → [ˈfæmli]."}
+   ],
+   exam:"<i>In</i> history, <i>the unstressed schwa between /t/ and /r/ is dropped and the consonants form a cluster: compression reduces the word from three syllables to two, [ˈhɪstri].</i>"},
+  {title:"Smoothing", rule:"In triphthongs /aɪə aʊə/, the middle element is weakened or lost.",
+   items:[
+    {w:"science", ans:["ˈsaəns","ˈsaːns"], note:"/aɪə/ → [aə] → [aː]."},
+    {w:"flower", ans:["ˈflaə","ˈflaː","ˈfl̥aə"], note:"/aʊə/ → [aə] → [aː]. The /l/ may be partly devoiced after /f/."}
+   ],
+   exam:"<i>In</i> science, <i>the triphthong /aɪə/ is smoothed: the close middle element [ɪ] is not reached, giving [aə], or a long monophthong [aː], [ˈsaːns].</i>"},
+  {title:"Epenthesis", rule:"A plosive with the place of the preceding nasal (or lateral) is inserted before a voiceless fricative.",
+   items:[
+    {w:"answer", ans:["ˈɑːntsə"], note:"[t] inserted between /n/ and /s/: the oral closure is kept while the velum rises."},
+    {w:"youngster", ans:["ˈjʌŋkstə"], note:"[k] inserted between /ŋ/ and /s/."},
+    {w:"else", ans:["eɫts","ˈeɫts"], note:"[t] inserted between /l/ and /s/: the tongue tip contact of /l/ is released as a plosive."}
+   ],
+   exam:"<i>In</i> answer, <i>the alveolar nasal /n/ is followed by the voiceless fricative /s/. The velum rises before the tongue tip leaves the alveolar ridge, so an oral closure is briefly heard: epenthesis of a homorganic plosive, [ˈɑːntsə].</i>"},
+  {title:"Dark l", rule:"/l/ is velarized (dark) after a vowel, before a consonant or a pause.",
+   items:[
+    {w:"milk", ans:["mɪɫk"], note:"/l/ before /k/: the back of the tongue rises towards the velum."},
+    {w:"help", ans:["heɫp"], note:"/l/ before /p/."}
+   ],
+   exam:"<i>In</i> milk, <i>/l/ is in the coda, before /k/. It is velarized: the back of the tongue is raised towards the soft palate while the tip touches the alveolar ridge, [mɪɫk].</i>"}
+ ]
+};
+
+const MIXED = [
+  {w:"red carpet", t:"ˈreɡ̚ ˈkʰɑːpɪt", a:"Assimilation of place", n:"/d/ → [ɡ] before velar /k/ (5a)."},
+  {w:"Is she?", t:"ɪʒ ʃi", a:"Assimilation of place", n:"/z/ → [ʒ] before /ʃ/ (5a)."},
+  {w:"draw it", t:"ˈdrɔːr‿ɪt", a:"Intrusive r", n:"No ‹r› in draw (5a)."},
+  {w:"trip", t:"ˈtr̥ɪp", a:"Devoicing of an approximant", n:"/r/ devoiced after aspirated /t/ (5b)."},
+  {w:"Don't you?", t:"ˈdəʊntʃu", a:"Coalescence", n:"/t/ + /j/ → [tʃ] (5a)."},
+  {w:"lemon", t:"ˈlẽmən", a:"Nasalization", n:"/e/ before /m/ (5b)."},
+  {w:"wristwatch", t:"ˈrɪswɒtʃ", a:"Elision", n:"/t/ dropped in /stw/ (5b: inside a compound)."},
+  {w:"sudden", t:"ˈsʌdn̩", a:"Syllabic consonant", n:"Schwa dropped, /n/ syllabic, nasal release (5b)."},
+  {w:"hence", t:"hents", a:"Epenthesis", n:"[t] between /n/ and /s/ (5b)."},
+  {w:"spare", t:"ˈspeə", a:"No aspiration after /s/", n:"/p/ after /s/ is unaspirated (5b)."},
+  {w:"fill up", t:"ˈfɪl‿ˈʌp", a:"Linking", n:"Before a vowel, /l/ starts the next syllable and becomes clear again: compare [fɪɫ] (5a)."},
+  {w:"laboratory", t:"ləˈbɒrətri", a:"Compression", n:"/ləˈbɒrətəri/ loses one schwa (5b)."},
+  {w:"Hi, Andy!", t:"haɪʲ‿ˈændi", a:"Glide linking", n:"[j] after /aɪ/ (5a)."},
+  {w:"absurd", t:"əb̥ˈsɜːd", a:"Assimilation of voicing", n:"/b/ devoiced before /s/ (5b)."},
+  {w:"chutney", t:"ˈtʃʌʔni", a:"Glottalization", n:"/t/ before /n/ replaced by [ʔ] (5b)."}
+];
+const PROCESSES = ["Linking","Linking r","Intrusive r","Glide linking","Assimilation of place","Assimilation of manner","Assimilation of voicing","Coalescence","Elision","Gemination","Aspiration","No aspiration after /s/","Devoicing of an approximant","Nasalization","No audible release","Glottalization","Syllabic consonant","Compression","Smoothing","Epenthesis","Dark l"];
+
+/* ---------- normalization and checking ---------- */
+function norm(s){
+  return s.normalize("NFD")
+    .replace(/[\s‿|\[\]\/.]/g,"")
+    .replace(/g/g,"ɡ").replace(/:/g,"ː").replace(/'/g,"ˈ").replace(/,/g,"ˌ").replace(/ɹ/g,"r")
+    .replace(/̊/g,"̥"); // ring above = ring below
+}
+const noStress = s => s.replace(/[ˈˌ]/g,"");
+const bare = s => noStress(s).replace(/[̀-ͯ]/g,"").replace(/[ʰʷʲⁿ]/g,"").replace(/ɫ/g,"l").replace(/ʔ/g,"").replace(/ː/g,"");
+function grade(input, answers){
+  const u = norm(input); if(!u) return null;
+  const A = answers.map(norm);
+  if (A.includes(u)) return ["ok","Matches a model answer."];
+  if (A.map(noStress).includes(noStress(u))) return ["warn","Segments and diacritics right. Check your stress marks."];
+  if (A.map(bare).includes(bare(u))) return ["warn","The phonemes are right, but the narrow detail differs from the model. Compare the diacritics."];
+  return ["bad","Different from the model. Compare with the answer below."];
+}
+
+/* ---------- rendering ---------- */
+let uid = 0;
+const lk = s => s.replace(/‿/g,'<span class="lk">‿</span>');
+function el(tag, attrs={}, html=""){ const e=document.createElement(tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(html) e.innerHTML=html; return e; }
+
+function renderSets(key, mount, label){
+  DATA[key].forEach(set=>{
+    const s = el("section",{class:"set"});
+    s.appendChild(el("div",{class:"eyebrow"},label));
+    s.appendChild(el("h2",{},set.title));
+    s.appendChild(el("p",{class:"rule"},set.rule));
+    set.items.forEach(it=>{
+      const id = "in"+(++uid);
+      const card = el("div",{class:"item"});
+      card.innerHTML = `<div class="prompt"><span class="w">${it.w}</span><span class="ctx">narrow transcription, SBE</span></div>
+        <div class="row"><input type="text" id="${id}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Transcription of ${it.w}" placeholder="[ … ]">
+        <button class="btn primary" type="button" data-act="check">Check</button><button class="btn" type="button" data-act="show">Answer</button></div>
+        <div class="fb" hidden></div>
+        <div class="answer" hidden><div class="model">[${lk(it.ans[0])}]</div>${it.ans.length>1?`<p>Also accepted: ${it.ans.slice(1).map(a=>`<span class="ipa">[${lk(a)}]</span>`).join(", ")}</p>`:""}<p>${lk(it.note)}</p></div>`;
+      const input = card.querySelector("input"), fb = card.querySelector(".fb"), ans = card.querySelector(".answer");
+      card.querySelector('[data-act="check"]').addEventListener("click",()=>{
+        const g = grade(input.value, it.ans);
+        if(!g){ fb.hidden=false; fb.className="fb warn"; fb.textContent="Type a transcription first."; return; }
+        fb.hidden=false; fb.className="fb "+g[0]; fb.textContent=g[1];
+        if(g[0]!=="ok") ans.hidden=false; else ans.hidden=false;
+      });
+      card.querySelector('[data-act="show"]').addEventListener("click",()=>{ ans.hidden=!ans.hidden; });
+      input.addEventListener("keydown",e=>{ if(e.key==="Enter") card.querySelector('[data-act="check"]').click(); });
+      s.appendChild(card);
+    });
+    const ex = el("details",{class:"exam"});
+    ex.innerHTML = `<summary>Model answer, exam wording</summary><blockquote>${lk(set.exam)}</blockquote>`;
+    s.appendChild(ex);
+    mount.appendChild(s);
+  });
+}
+
+function renderMixed(mount){
+  mount.appendChild(el("p",{class:"panel-intro"},"Each transcription shows one main process. Choose its name, then check all your answers at once. Then say whether it belongs to 5a or 5b."));
+  const opts = PROCESSES.map(p=>`<option>${p}</option>`).join("");
+  MIXED.forEach((m,i)=>{
+    const card = el("div",{class:"item"});
+    card.innerHTML = `<div class="prompt"><span class="w">${m.w}</span><span class="ipa">[${lk(m.t)}]</span></div>
+      <div class="row"><select id="mx${i}" aria-label="Process for ${m.w}"><option value="">Choose the process…</option>${opts}</select></div>
+      <div class="fb" hidden></div>`;
+    mount.appendChild(card);
+  });
+  const bar = el("div",{class:"row"});
+  bar.innerHTML = `<button class="btn primary" type="button" id="mx-check">Check all</button><button class="btn" type="button" id="mx-reset">Reset</button><span class="score" id="mx-score"></span>`;
+  mount.appendChild(bar);
+  document.getElementById("mx-check").addEventListener("click",()=>{
+    let n=0;
+    MIXED.forEach((m,i)=>{
+      const sel=document.getElementById("mx"+i), fb=sel.closest(".item").querySelector(".fb");
+      fb.hidden=false;
+      if(sel.value===m.a){ n++; fb.className="fb ok"; fb.textContent="Right. "+m.n; }
+      else { fb.className="fb bad"; fb.textContent=(sel.value?"Not this one. ":"")+"Answer: "+m.a+". "+m.n; }
+    });
+    document.getElementById("mx-score").textContent = n+" / "+MIXED.length;
+  });
+  document.getElementById("mx-reset").addEventListener("click",()=>{
+    MIXED.forEach((m,i)=>{ const sel=document.getElementById("mx"+i); sel.value=""; sel.closest(".item").querySelector(".fb").hidden=true; });
+    document.getElementById("mx-score").textContent="";
+  });
+}
+
+renderSets("a", document.getElementById("p-a"), "Question 5a, between words");
+renderSets("b", document.getElementById("p-b"), "Question 5b, within the word");
+renderMixed(document.getElementById("p-c"));
+
+/* ---------- tabs ---------- */
+document.querySelectorAll("nav.tabs button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("nav.tabs button").forEach(x=>{ x.setAttribute("aria-selected", x===b?"true":"false"); document.getElementById(x.dataset.panel).hidden = x!==b; });
+  window.scrollTo({top:0});
+}));
+
+/* ---------- IPA keyboard ---------- */
+let target = null;
+const tgtLabel = document.getElementById("kbd-target");
+document.addEventListener("focusin",e=>{
+  if(e.target.matches(".item input[type=text]")){ target=e.target; tgtLabel.textContent = "Typing in: "+e.target.getAttribute("aria-label").replace("Transcription of ",""); }
+});
+function insert(txt){
+  if(!target){ tgtLabel.textContent="Click in a transcription box first."; return; }
+  const s=target.selectionStart ?? target.value.length, e=target.selectionEnd ?? target.value.length;
+  target.value = target.value.slice(0,s)+txt+target.value.slice(e);
+  const p=s+txt.length; target.focus(); try{ target.setSelectionRange(p,p); }catch(_){}
+}
+const rows = document.getElementById("kbd-rows");
+KEYS.forEach(([lab,keys])=>{
+  const r = el("div",{class:"kbd-row"}); r.appendChild(el("span",{class:"lab"},lab));
+  keys.forEach(k=>{
+    const [ch,title] = Array.isArray(k)?k:[k,k];
+    const isComb = /[̀-ͯ]/.test(ch);
+    const b = el("button",{class:"key"+(isComb||lab==="Diacritics"?" dia":""),type:"button",title:title,"aria-label":title});
+    b.textContent = isComb ? "◌"+ch : ch;
+    b.addEventListener("pointerdown",ev=>ev.preventDefault());
+    b.addEventListener("click",()=>insert(ch));
+    r.appendChild(b);
+  });
+  rows.appendChild(r);
+});
+document.getElementById("kbd-back").addEventListener("pointerdown",ev=>ev.preventDefault());
+document.getElementById("kbd-back").addEventListener("click",()=>{
+  if(!target) return;
+  const s=target.selectionStart, e=target.selectionEnd;
+  if(s!==e){ target.value=target.value.slice(0,s)+target.value.slice(e); target.setSelectionRange(s,s); return; }
+  if(s===0) return;
+  let cut = s-1; while(cut>0 && /[̀-ͯ]/.test(target.value[cut])) cut--;
+  target.value=target.value.slice(0,cut)+target.value.slice(s); target.focus(); target.setSelectionRange(cut,cut);
+});
+const kbd=document.getElementById("kbd"), tog=document.getElementById("kbd-toggle");
+tog.addEventListener("click",()=>{ const c=kbd.classList.toggle("closed"); tog.textContent=c?"Show":"Hide"; tog.setAttribute("aria-expanded",String(!c)); });
+</script>
+
+</body>
+</html>
