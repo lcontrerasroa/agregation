@@ -226,7 +226,7 @@
     <div class="word-box">
         <span class="word-label">intermediary:</span>
         <input type="text" id="intermediary-answer" placeholder="Enter stress pattern">
-        <button onclick="checkAnswer('intermediary', '/20100/')">Submit</button>
+        <button onclick="checkAnswer('intermediary', ['/20100/', '/201000/'])">Submit</button>
         <span id="intermediary-feedback" class="feedback"></span>
     </div>
     
@@ -249,8 +249,10 @@
     function checkAnswer(word, correctAnswer) {
         const userAnswer = document.getElementById(`${word}-answer`).value.trim();
         const feedback = document.getElementById(`${word}-feedback`);
+        const answers = Array.isArray(correctAnswer) ? correctAnswer : [correctAnswer];
+        correctAnswer = answers.join(' or ');
         
-        if (userAnswer === correctAnswer) {
+        if (answers.includes(userAnswer)) {
             feedback.textContent = "Correct!";
             feedback.style.color = "green";
         } else {
